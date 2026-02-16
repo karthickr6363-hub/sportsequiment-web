@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SportsGear</title>
+    <meta name="description"
+        content="Secure checkout for your sports gear orders. Multiple payment options and fast delivery.">
+    <meta name="keywords" content="sports gear checkout, secure payment, buy sports equipment online">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="section">
+        <div class="container">
+            <h1 class="fade-in" style="margin-bottom: 2rem;">Checkout</h1>
+
+            <div class="form-layout">
+                <!-- Forms -->
+                <div>
+                    <!-- Shipping -->
+                    <div class="card fade-in" style="margin-bottom: 2rem;">
+                        <h3 class="step-title"><span class="step-number">1</span> Shipping Details</h3>
+                        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <input type="text" class="form-control" placeholder="First Name">
+                            <input type="text" class="form-control" placeholder="Last Name">
+                        </div>
+                        <input type="text" class="form-control" placeholder="Street Address" style="margin-top: 1rem;">
+                        <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                            <input type="text" class="form-control" placeholder="City">
+                            <input type="text" class="form-control" placeholder="State">
+                            <input type="text" class="form-control" placeholder="Zip Code">
+                        </div>
+                        <input type="email" class="form-control" placeholder="Email Address" style="margin-top: 1rem;">
+                        <input type="tel" class="form-control" placeholder="Phone Number" style="margin-top: 1rem;">
+                    </div>
+
+                    <!-- Payment -->
+                    <div class="card fade-in">
+                        <h3 class="step-title"><span class="step-number">2</span> Payment Method</h3>
+
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                            <button class="btn btn-outline active"
+                                style="flex: 1; border-color: var(--accent); background-color: rgba(67, 97, 238, 0.1);"><i
+                                    class="far fa-credit-card"></i> Card</button>
+                            <button class="btn btn-outline" style="flex: 1;"><i class="fab fa-paypal"></i>
+                                PayPal</button>
+                            <button class="btn btn-outline" style="flex: 1;"><i class="fab fa-apple"></i> Pay</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem;">Card Number</label>
+                            <div style="position: relative;">
+                                <i class="fas fa-lock"
+                                    style="position: absolute; left: 1rem; top: 1rem; color: var(--text-muted);"></i>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                                    style="padding-left: 2.5rem;">
+                            </div>
+                        </div>
+
+                        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: 0.5rem;">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label style="display: block; margin-bottom: 0.5rem;">CVC</label>
+                                <input type="text" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Sidebar -->
+                <div class="card fade-in" style="height: fit-content;">
+                    <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                style="width: 60px; height: 60px; object-fit: cover; border-radius: 0.5rem;">
+                            <div>
+                                <h5 style="margin: 0;">Nike Zoom Pegasus</h5>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Qty: 1</p>
+                                <p style="font-weight: 600;">$120.00</p>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://images.unsplash.com/photo-1519861531473-92002639263c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                alt="Product">
+                            <div style="flex-grow: 1;">
+                                <h4 style="font-size: 0.9rem; margin-bottom: 0.25rem;">Spalding NBA Official</h4>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Qty: 1</span>
+                            </div>
+                            <div style="font-weight: 600;">$169.99</div>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Subtotal</span>
+                        <span>$289.99</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Shipping</span>
+                        <span style="color: #06d6a0;">Free</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700;">
+                        <span>Total</span>
+                        <span style="color: var(--accent);">$313.19</span>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;">Place Order</button>
+                    <p style="text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
+                        <i class="fas fa-lock"></i> Secure Checkout
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

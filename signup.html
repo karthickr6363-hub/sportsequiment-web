@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | SportsGear</title>
+    <meta name="description"
+        content="Create a SportsGear account to track orders, save favorites, and get exclusive offers.">
+    <meta name="keywords" content="sign up, create account, sportsgear register">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            height: 100vh;
+            overflow: hidden;
+            /* No scrollbar requirement #19 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-body);
+            padding: 0 !important;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .auth-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .social-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
+        }
+
+        .divider::before {
+            margin-right: 1rem;
+        }
+
+        .divider::after {
+            margin-left: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-card fade-in">
+        <a href="index.html" class="auth-logo">
+            <span>⚡</span> SportsGear
+        </a>
+
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Create Account</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Join the community of athletes.
+        </p>
+
+        <form action="dashboard.html">
+            <div class="form-group">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Full
+                    Name</label>
+                <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Email
+                    Address</label>
+                <input type="email" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label
+                    style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Password</label>
+                <input type="password" class="form-control" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1.5rem;">Sign Up</button>
+        </form>
+
+        <div class="divider">Or register with</div>
+
+        <button class="social-btn">
+            <i class="fab fa-google" style="color: #DB4437;"></i> Google
+        </button>
+        <button class="social-btn">
+            <i class="fab fa-facebook-f" style="color: #4267B2;"></i> Facebook
+        </button>
+
+        <p style="margin-top: 2rem; font-size: 0.9rem;">
+            Already have an account? <a href="login.html" style="color: var(--accent); font-weight: 600;">Log in</a>
+        </p>
+    </div>
+
+    <script>
+        document.querySelector('.auth-card').classList.add('visible');
+    </script>
+</body>
+
+</html>

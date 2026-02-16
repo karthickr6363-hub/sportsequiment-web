@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Zoom Pegasus | SportsGear</title>
+    <meta name="description"
+        content="Buy Pro Running Shoes at SportsGear. Lightweight, durable, and designed for speed. Free shipping on orders over $50.">
+    <meta name="keywords" content="running shoes, pro running gear, athletic footwear, sports shoes, marathon shoes">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 500px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .thumb {
+            aspect-ratio: 1/1;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .thumb:hover,
+        .thumb.active {
+            opacity: 1;
+            border-color: var(--accent);
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-meta {
+            margin-bottom: 1rem;
+        }
+
+        .rating-large {
+            color: #ffc107;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-large {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .specs-list {
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+        }
+
+        .specs-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .specs-list i {
+            width: 24px;
+            color: var(--accent);
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+
+        .qty-btn {
+            padding: 0.5rem 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: none;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-main {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="section">
+        <div class="container">
+            <div class="product-detail-container">
+                <!-- Gallery -->
+                <div class="product-gallery">
+                    <div class="gallery-main">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            id="main-image" alt="Nike Zoom Pegasus">
+                    </div>
+                    <div class="gallery-thumbs">
+                        <div class="thumb active"><img
+                                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                alt="Thumb 1"></div>
+                        <div class="thumb"><img
+                                src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                alt="Thumb 2"></div>
+                        <div class="thumb"><img
+                                src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                alt="Thumb 3"></div>
+                        <div class="thumb"><img
+                                src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                alt="Thumb 4"></div>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="product-info-detailed">
+                    <div class="product-category" style="font-weight: 600; color: var(--accent);">RUNNING</div>
+                    <h1 style="margin-bottom: 0.5rem;">Nike Zoom Pegasus 38</h1>
+                    <div class="rating-large">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        <span style="font-size: 0.9rem; color: var(--text-muted); margin-left: 0.5rem;">(124
+                            Reviews)</span>
+                    </div>
+
+                    <div class="price-large">$120.00</div>
+
+                    <p style="color: var(--text-muted); line-height: 1.8;">
+                        Your workhorse with wings returns. The Nike Air Zoom Pegasus 38 continues to put a spring in
+                        your step, using the same responsive foam as its predecessor. Breathable mesh in the upper
+                        combines the comfort and durability you want with a wider fit at the toes.
+                    </p>
+
+                    <ul class="specs-list">
+                        <li><i class="fas fa-check-circle"></i> Breathable mesh upper</li>
+                        <li><i class="fas fa-check-circle"></i> Nike React foam midsole</li>
+                        <li><i class="fas fa-check-circle"></i> Zoom Air unit in forefoot</li>
+                        <li><i class="fas fa-check-circle"></i> Durable rubber outsole</li>
+                    </ul>
+
+                    <div style="margin-bottom: 2rem;">
+                        <span style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Select Size</span>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-outline" style="min-width: 50px; padding: 0.5rem;">7</button>
+                            <button class="btn btn-outline" style="min-width: 50px; padding: 0.5rem;">8</button>
+                            <button class="btn btn-primary" style="min-width: 50px; padding: 0.5rem;">9</button>
+                            <button class="btn btn-outline" style="min-width: 50px; padding: 0.5rem;">10</button>
+                            <button class="btn btn-outline" style="min-width: 50px; padding: 0.5rem;">11</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <span style="font-weight: 600; display: block; margin-bottom: 0.5rem;">Quantity</span>
+                        <div class="quantity-selector">
+                            <button class="qty-btn"
+                                onclick="this.nextElementSibling.value = Math.max(1, parseInt(this.nextElementSibling.value) - 1)">-</button>
+                            <input type="text" value="1" class="qty-input" readonly>
+                            <button class="qty-btn"
+                                onclick="this.previousElementSibling.value = parseInt(this.previousElementSibling.value) + 1">+</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" style="flex: 1;">Add to Cart</button>
+                        <button class="btn btn-cta" style="flex: 1;">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs / Extra Info -->
+            <div style="margin-top: 4rem;">
+                <h3 style="border-bottom: 2px solid var(--border); padding-bottom: 1rem;">Related Products</h3>
+                <div class="grid"
+                    style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <!-- Related 1 -->
+                    <div class="card product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Running</div>
+                                <h3 class="product-title">Nike Vaporfly</h3>
+                                <div class="product-price">$250.00</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Related 2 -->
+                    <div class="card product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1511556820780-e673a3885f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                class="product-image">
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Running</div>
+                                <h3 class="product-title">Adidas Ultraboost</h3>
+                                <div class="product-price">$180.00</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Gallery logic
+        const mainImage = document.getElementById('main-image');
+        const thumbs = document.querySelectorAll('.thumb');
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', function () {
+                thumbs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                mainImage.src = this.querySelector('img').src.replace('w=200', 'w=800');
+            });
+        });
+    </script>
+</body>
+
+</html>

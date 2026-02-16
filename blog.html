@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Resources | SportsGear</title>
+    <meta name="description"
+        content="Read the latest sports news, training tips, and gear reviews on the SportsGear blog. Stay informed and improve your game.">
+    <meta name="keywords" content="sports blog, training tips, gear reviews, sports news, athletic advice">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .blog-card {
+            background-color: var(--bg-card);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .blog-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <!-- Featured Post -->
+    <div class="section" style="background-color: var(--bg-card); border-bottom: 1px solid var(--border);">
+        <div class="container">
+            <div class="card fade-in"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; padding: 0; overflow: hidden;">
+                <div style="height: 400px;">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Featured" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
+                    <span class="blog-category">TRAINING TIPS</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">10 Exercises to Boost Your Agility</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Improve your speed and reaction time with
+                        these essential drills used by professional athletes across all sports.</p>
+                    <a href="#" class="btn btn-primary" style="width: fit-content;">Read Full Article</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Posts -->
+    <div class="section">
+        <div class="container">
+            <h2 class="fade-in" style="margin-bottom: 2rem;">Latest Articles</h2>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+
+                <!-- Post 1 -->
+                <article class="blog-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Post 1" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-category">BUYING GUIDE</div>
+                        <h3 class="blog-title"><a href="#">How to Choose the Right Running Shoes</a></h3>
+                        <p class="blog-excerpt">Don't let the wrong shoes hold you back. Learn about pronation,
+                            cushioning, and fit.</p>
+                        <div class="blog-meta">
+                            <span>May 15, 2026</span>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="blog-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Post 2" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-category">NUTRITION</div>
+                        <h3 class="blog-title"><a href="#">Pre-Workout Nutrition: Fueling for Success</a></h3>
+                        <p class="blog-excerpt">What you eat before training can make or break your performance. Here's
+                            what the experts say.</p>
+                        <div class="blog-meta">
+                            <span>May 12, 2026</span>
+                            <span>4 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="blog-card fade-in">
+                    <img src="https://i.pinimg.com/736x/34/01/fb/3401fb4f5452ca4274265362e45621c4.jpg"
+                        alt="Post 3" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-category">SPORTS NEWS</div>
+                        <h3 class="blog-title"><a href="#">The Future of Smart Sports Equipment</a></h3>
+                        <p class="blog-excerpt">From connected basketballs to smart yoga mats, technology is changing
+                            how we train.</p>
+                        <div class="blog-meta">
+                            <span>May 10, 2026</span>
+                            <span>6 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 4 -->
+                <article class="blog-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Post 4" class="blog-image">
+                    <div class="blog-content">
+                        <div class="blog-category">RECOVERY</div>
+                        <h3 class="blog-title"><a href="#">Post-Game Recovery Strategies</a></h3>
+                        <p class="blog-excerpt">Essential tips for faster muscle recovery after intense matches or heavy
+                            lifting sessions.</p>
+                        <div class="blog-meta">
+                            <span>May 08, 2026</span>
+                            <span>3 min read</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

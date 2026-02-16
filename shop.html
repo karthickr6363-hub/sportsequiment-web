@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Sports Gear | SportsGear</title>
+    <meta name="description"
+        content="Browse our extensive collection of sports gear. Filter by category, price, and brand to find exactly what you need for your game.">
+    <meta name="keywords"
+        content="buy sports gear, online sports store, athletic equipment, sports shop, running shoes sale">
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .shop-container {
+            display: flex;
+            gap: 2rem;
+            position: relative;
+        }
+
+        .filters-sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .filter-checkbox:hover {
+            color: var(--accent);
+        }
+
+        .products-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .mobile-filter-btn {
+            display: none;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+            z-index: 999;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .filters-sidebar {
+                position: fixed;
+                top: 0;
+                left: -300px;
+                width: 280px;
+                height: 100vh;
+                z-index: 2000;
+                overflow-y: auto;
+                transition: left 0.3s ease;
+                border-radius: 0;
+            }
+
+            .filters-sidebar.active {
+                left: 0;
+            }
+
+            .shop-container {
+                display: block;
+            }
+
+            .mobile-filter-btn {
+                display: flex;
+            }
+
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1500;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <!-- Page Header -->
+    <div class="section" style="background-color: var(--bg-card); padding: 3rem 0 2rem;">
+        <div class="container">
+            <h1 class="fade-in">Shop All Gear</h1>
+            <p class="fade-in" style="color: var(--text-muted);">Find the perfect equipment for your game.</p>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="shop-container">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar" id="filters-sidebar">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;"
+                        class="filter-header-mobile">
+                        <h3>Filters</h3>
+                        <i class="fas fa-times" id="close-filters" style="cursor: pointer; display: none;"></i>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title">Category</div>
+                        <ul class="filter-list">
+                            <li><label class="filter-checkbox"><input type="checkbox"> Football</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Cricket</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Basketball</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Tennis</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Gym & Fitness</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Running</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title">Price Range</div>
+                        <ul class="filter-list">
+                            <li><label class="filter-checkbox"><input type="checkbox"> Under $50</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> $50 - $100</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> $100 - $200</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Over $200</label></li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-title">Brand</div>
+                        <ul class="filter-list">
+                            <li><label class="filter-checkbox"><input type="checkbox"> Nike</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Adidas</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Puma</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Wilson</label></li>
+                            <li><label class="filter-checkbox"><input type="checkbox"> Yonex</label></li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;">Apply Filters</button>
+                </aside>
+
+                <!-- Product Grid -->
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-badge">Best Seller</div>
+                        <div class="product-image-container">
+                            <a href="product.html">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                    alt="Product" class="product-image">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Running</div>
+                                <h3 class="product-title"><a href="product.html">Nike Zoom Pegasus</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (124)
+                                </div>
+                                <div class="product-price">$120.00</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-image-container">
+                            <div class="product-image-container">
+                                <img src="https://i.pinimg.com/736x/1b/07/d2/1b07d27fc926f5e1d4351d1059b5cfc1.jpg"
+                                    alt="Spalding NBA Ball" class="product-image">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Tennis</div>
+                                <h3 class="product-title"><a href="product.html">Wilson Pro Staff v13</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i> (45)
+                                </div>
+                                <div class="product-price">$249.00</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-image-container">
+                            <a href="product.html">
+                                <img src="https://i.pinimg.com/736x/38/72/2c/38722c90108fbcbb4526f4bfe7cb136b.jpg"
+                                    alt="Product" class="product-image">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Basketball</div>
+                                <h3 class="product-title"><a href="product.html">Spalding NBA Official</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="far fa-star"></i> (89)
+                                </div>
+                                <div class="product-price">$169.99</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-badge" style="background-color: #e63946;">Sale</div>
+                        <div class="product-image-container">
+                            <a href="product.html">
+                                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                    alt="Product" class="product-image">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Gaming</div>
+                                <h3 class="product-title"><a href="product.html">VR Headset Pro</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i> (210)
+                                </div>
+                                <div class="product-price">$299.00</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-image-container">
+                            <a href="product.html">
+                                <img src="https://i.pinimg.com/1200x/4a/cc/3f/4acc3fb0ee6ed64751d3aab4428c68d1.jpg"
+                                    alt="Product" class="product-image">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Football</div>
+                                <h3 class="product-title"><a href="product.html">Pro Match Ball</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i> (150)
+                                </div>
+                                <div class="product-price">$89.99</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="card product-card fade-in">
+                        <div class="product-image-container">
+                            <a href="product.html">
+                                <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                                    alt="Product" class="product-image">
+                            </a>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Fitness</div>
+                                <h3 class="product-title"><a href="product.html">Adjustable Dumbbells</a></h3>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (320)
+                                </div>
+                                <div class="product-price">$199.99</div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary" style="width: 100%;">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Filter Toggle -->
+    <div class="mobile-filter-btn" id="mobile-filter-btn">
+        <i class="fas fa-filter"></i>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Mobile Filter Logic
+        const filterBtn = document.getElementById('mobile-filter-btn');
+        const sidebar = document.getElementById('filters-sidebar');
+        const overlay = document.getElementById('overlay');
+        const closeBtn = document.getElementById('close-filters');
+
+        // Show close button on mobile
+        if (window.innerWidth <= 1024) {
+            closeBtn.style.display = 'block';
+        }
+
+        function toggleFilters() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+
+        filterBtn.addEventListener('click', toggleFilters);
+        overlay.addEventListener('click', toggleFilters);
+        closeBtn.addEventListener('click', toggleFilters);
+    </script>
+</body>
+
+</html>

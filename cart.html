@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | SportsGear</title>
+    <meta name="description"
+        content="Review your SportsGear shopping cart. Secure checkout and fast shipping available.">
+    <meta name="keywords" content="shopping cart, sports gear checkout, buy sports equipment">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="section">
+        <div class="container">
+            <h1 class="fade-in" style="margin-bottom: 2rem;">Your Cart</h1>
+
+            <div class="form-layout">
+                <!-- Cart Items -->
+                <div class="card fade-in">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50%;">Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Product">
+                                    <div class="cart-product-info">
+                                        <img src="https://images.unsplash.com/photo-1519861531473-92002639263c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                            alt="Product">
+                                        <div>
+                                            <h4 style="margin: 0;">Spalding NBA Official</h4>
+                                            <span
+                                                style="font-size: 0.85rem; color: var(--text-muted);">Basketball</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="Price">$120.00</td>
+                                <td data-label="Quantity">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; height: auto;">-</button>
+                                        <span>1</span>
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; height: auto;">+</button>
+                                    </div>
+                                </td>
+                                <td data-label="Total" style="font-weight: 600;">$120.00</td>
+                                <td><button style="background: none; border: none; color: #ef476f; cursor: pointer;"><i
+                                            class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Product">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <img src="https://images.unsplash.com/photo-1519861531473-92002639263c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                            alt="Product"
+                                            style="width: 60px; height: 60px; object-fit: cover; border-radius: 0.5rem;">
+                                        <div>
+                                            <h4 style="margin: 0; font-size: 1rem;">Spalding NBA Ball</h4>
+                                            <span style="font-size: 0.85rem; color: var(--text-muted);">Official
+                                                Size</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td data-label="Price">$169.99</td>
+                                <td data-label="Quantity">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; height: auto;">-</button>
+                                        <span>1</span>
+                                        <button class="btn btn-outline"
+                                            style="padding: 0.25rem 0.5rem; height: auto;">+</button>
+                                    </div>
+                                </td>
+                                <td data-label="Total" style="font-weight: 600;">$169.99</td>
+                                <td><button style="background: none; border: none; color: #ef476f; cursor: pointer;"><i
+                                            class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary -->
+                <div class="card fade-in" style="height: fit-content;">
+                    <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <input type="text" class="form-control" placeholder="Promo Code" style="margin-bottom: 0.5rem;">
+                        <button class="btn btn-outline" style="width: 100%;">Apply</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Subtotal</span>
+                        <span>$289.99</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Shipping</span>
+                        <span style="color: #06d6a0;">Free</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Tax</span>
+                        <span>$23.20</span>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); margin: 1rem 0;"></div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700;">
+                        <span>Total</span>
+                        <span style="color: var(--accent);">$313.19</span>
+                    </div>
+
+                    <a href="checkout.html" class="btn btn-primary" style="width: 100%;">Proceed to Checkout</a>
+                    <a href="shop.html"
+                        style="display: block; text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">Continue
+                        Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

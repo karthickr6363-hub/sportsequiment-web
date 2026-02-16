@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Sports Brands | SportsGear</title>
+    <meta name="description"
+        content="Shop top sports brands like Nike, Adidas, Puma, and Under Armour. Authentic gear from the brands you trust.">
+    <meta name="keywords"
+        content="sports brands, Nike, Adidas, Puma, Under Armour, athletic brands, branded sports gear">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .brand-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 3rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+
+        .brand-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="section">
+        <div class="container">
+            <h1 class="text-center fade-in" style="margin-bottom: 1rem;">Our Top Brands</h1>
+            <p class="text-center fade-in" style="color: var(--text-muted); margin-bottom: 3rem;">Shop the world's best
+                sports equipment manufacturers.</p>
+
+            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem;">
+                <!-- Brand Cards -->
+                <a href="shop.html?brand=nike" class="brand-card fade-in">
+                    <span class="brand-logo" style="font-style: italic;">NIKE</span>
+                </a>
+                <a href="shop.html?brand=adidas" class="brand-card fade-in">
+                    <span class="brand-logo" style="letter-spacing: 2px;">adidas</span>
+                </a>
+                <a href="shop.html?brand=puma" class="brand-card fade-in">
+                    <span class="brand-logo" style="font-weight: 700;">PUMA</span>
+                </a>
+                <a href="shop.html?brand=wilson" class="brand-card fade-in">
+                    <span class="brand-logo" style="color: #c8102e;">Wilson</span>
+                </a>
+                <a href="shop.html?brand=yonex" class="brand-card fade-in">
+                    <span class="brand-logo" style="color: #0097a7;">YONEX</span>
+                </a>
+                <a href="shop.html?brand=spalding" class="brand-card fade-in">
+                    <span class="brand-logo">SPALDING</span>
+                </a>
+                <a href="shop.html?brand=underarmour" class="brand-card fade-in">
+                    <span class="brand-logo" style="letter-spacing: -2px;">UNDER ARMOUR</span>
+                </a>
+                <a href="shop.html?brand=reebok" class="brand-card fade-in">
+                    <span class="brand-logo">Reebok</span>
+                </a>
+            </div>
+
+            <!-- Featured Brand Spotlight -->
+            <div class="section" style="margin-top: 4rem;">
+                <div class="card"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); overflow: hidden; padding: 0;">
+                    <div style="padding: 3rem; display: flex; flex-direction: column; justify-content: center;">
+                        <span style="color: var(--accent); font-weight: 600; margin-bottom: 0.5rem;">FEATURED
+                            BRAND</span>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">NIKE Performance</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">Discover the latest innovation in
+                            sports technology with Nike's new performance line. Designed for athletes who demand the
+                            best.</p>
+                        <a href="shop.html?brand=nike" class="btn btn-primary" style="width: fit-content;">Shop Nike
+                            Collection</a>
+                    </div>
+                    <div style="height: 400px;">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Featured Brand" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SportsGear</title>
+    <meta name="description"
+        content="Contact SportsGear for support, inquiries, or wholesale partnerships. Find our store location, email, and phone number.">
+    <meta name="keywords"
+        content="contact sportsgear, customer support, sports store location, wholesale sports equipment">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="section">
+        <div class="container">
+            <h1 class="text-center fade-in" style="margin-bottom: 3rem;">Get in Touch</h1>
+
+            <div class="contact-grid">
+                <!-- Info & Map -->
+                <div class="fade-in">
+                    <h3 style="margin-bottom: 2rem;">Contact Information</h3>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">Visit Store</h4>
+                            <p style="color: var(--text-muted);">123 Sports Avenue, Athletic City<br>AC 90210, USA</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">Call Us</h4>
+                            <p style="color: var(--text-muted);">+1 (555) 123-4567<br>Mon-Fri, 9am - 6pm</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4 style="margin-bottom: 0.5rem;">Email Us</h4>
+                            <p style="color: var(--text-muted);">support@sportsgear.com<br>sales@sportsgear.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div style="width: 100%; height: 300px; border-radius: 1rem; overflow: hidden; margin-top: 2rem;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98731968482413!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="card fade-in">
+                    <h3 style="margin-bottom: 2rem;">Send Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <select class="form-control">
+                                <option>General Inquiry</option>
+                                <option>Order Support</option>
+                                <option>Product Question</option>
+                                <option>Returns</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Wholesale Form -->
+            <div class="section"
+                style="margin-top: 4rem; background-color: var(--bg-card); padding: 3rem; border-radius: 1rem; border: 1px solid var(--border);">
+                <div class="text-center fade-in">
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: var(--cta); margin-bottom: 1rem;"></i>
+                    <h2 class="fade-in">Wholesale Inquiries</h2>
+                    <p class="fade-in" style="max-width: 600px; margin: 0 auto 2rem; color: var(--text-muted);">
+                        Interested in stocking our products? Partner with us for exclusive bulk pricing and support.</p>
+                    <button class="btn btn-outline"
+                        onclick="document.querySelector('form').scrollIntoView({behavior: 'smooth'})">Apply for
+                        Wholesale Account</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
