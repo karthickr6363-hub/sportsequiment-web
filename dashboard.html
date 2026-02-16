@@ -17,9 +17,13 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        body {
+            padding-top: 0 !important;
+        }
+
         .dashboard-container {
             display: flex;
-            min-height: calc(100vh - var(--nav-height-desktop));
+            min-height: 100vh;
         }
 
         .dashboard-sidebar {
@@ -116,9 +120,9 @@
         @media (max-width: 1024px) {
             .dashboard-sidebar {
                 position: fixed;
-                top: var(--nav-height-mobile);
+                top: 0;
                 left: -300px;
-                height: calc(100vh - var(--nav-height-mobile));
+                height: 100vh;
                 z-index: 1000;
                 box-shadow: var(--shadow);
             }
@@ -174,7 +178,7 @@
 
 <body>
 
-    <div id="navbar-placeholder"></div>
+
 
     <div class="dashboard-container">
 

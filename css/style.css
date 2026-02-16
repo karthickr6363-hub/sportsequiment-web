@@ -523,7 +523,8 @@ img {
         height: calc(100vh - var(--nav-height-mobile));
         background-color: var(--bg-card);
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        /* Centered links */
         padding: 2rem;
         transition: left 0.3s ease;
         overflow-y: auto;
@@ -535,7 +536,9 @@ img {
     }
 
     .nav-link {
-        width: 100%;
+        width: auto;
+        /* Allow centering */
+        text-align: center;
         padding: 1rem 0;
         border-bottom: 1px solid var(--border);
     }
@@ -544,7 +547,9 @@ img {
         position: static;
         box-shadow: none;
         border: none;
-        padding-left: 1rem;
+        padding-left: 0;
+        /* Center dropdown items too */
+        text-align: center;
         opacity: 1;
         visibility: visible;
         transform: none;
@@ -561,6 +566,17 @@ img {
         min-width: 200px;
         max-width: 100%;
         /* Full width buttons on mobile/tablet */
+    }
+
+    .nav-actions {
+        display: flex;
+        width: 100%;
+        align-self: stretch;
+        margin-left: 0 !important;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        justify-content: center !important;
     }
 }
 

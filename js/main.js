@@ -12,15 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Dynamic Navbar & Footer Injection (if placeholders exist)
-    const navbarPlaceholder = document.getElementById('navbar-placeholder');
-    if (navbarPlaceholder) {
-        navbarPlaceholder.innerHTML = getNavbarHTML();
-        initNavbarInteractions();
-    }
+    // IMPORTANT: Skip global navbar/footer on dashboard pages to avoid menu conflict
+    const isDashboard = window.location.pathname.includes('dashboard');
+    if (!isDashboard) {
+        const navbarPlaceholder = document.getElementById('navbar-placeholder');
+        if (navbarPlaceholder) {
+            navbarPlaceholder.innerHTML = getNavbarHTML();
+            initNavbarInteractions();
+        }
 
-    const footerPlaceholder = document.getElementById('footer-placeholder');
-    if (footerPlaceholder) {
-        footerPlaceholder.innerHTML = getFooterHTML();
+        const footerPlaceholder = document.getElementById('footer-placeholder');
+        if (footerPlaceholder) {
+            footerPlaceholder.innerHTML = getFooterHTML();
+        }
     }
 
     // 3. Initialize Animations
@@ -46,24 +50,15 @@ function getNavbarHTML() {
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="home2.html" class="nav-link">Home 2</a></li>
-                <li class="nav-item-dropdown">
-                    <a href="shop.html" class="nav-link dropdown-toggle">Shop <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
-                    <ul class="dropdown-menu">
-                        <li><a href="shop.html" class="dropdown-item">All Products</a></li>
-                        <li><a href="shop.html?cat=football" class="dropdown-item">Football</a></li>
-                        <li><a href="shop.html?cat=cricket" class="dropdown-item">Cricket</a></li>
-                        <li><a href="shop.html?cat=basketball" class="dropdown-item">Basketball</a></li>
-                        <li><a href="shop.html?cat=gym" class="dropdown-item">Gym & Fitness</a></li>
-                    </ul>
-                </li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
                 <li><a href="brands.html" class="nav-link">Brands</a></li>
                 <li><a href="deals.html" class="nav-link">Deals</a></li>
                 <li><a href="blog.html" class="nav-link">Blog</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
                 <li><a href="admin_dashboard.html" class="nav-link">Admin</a></li>
                 
-                <!-- Right Side Actions -->
-                <li style="margin-left: auto; display: flex; gap: 1rem; align-items: center;">
+                <!-- Right Side Actions (Use .nav-actions for mobile alignment) -->
+                <li class="nav-actions" style="margin-left: auto; display: flex; gap: 1rem; align-items: center;">
                     <button id="theme-toggle-nav" class="btn-outline" style="padding: 0.5rem; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
                         <i class="fas fa-moon"></i>
                     </button>
