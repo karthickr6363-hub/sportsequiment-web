@@ -134,6 +134,40 @@
             .mobile-dash-toggle {
                 display: flex;
             }
+
+            /* Responsive Table Stacking */
+            .dash-card table {
+                border: none;
+            }
+
+            .dash-card thead {
+                display: none;
+            }
+
+            .dash-card tr {
+                display: block;
+                border: 1px solid var(--border);
+                border-radius: 0.5rem;
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background-color: var(--bg-card);
+            }
+
+            .dash-card td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none !important;
+                padding: 0.5rem 0 !important;
+                text-align: right;
+            }
+
+            .dash-card td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--text-muted);
+                text-align: left;
+            }
         }
     </style>
 </head>
@@ -228,28 +262,28 @@
                             </thead>
                             <tbody>
                                 <tr style="border-bottom: 1px solid var(--border);">
-                                    <td style="padding: 1rem 0;">#ORD-7829</td>
-                                    <td style="padding: 1rem 0;">May 15, 2026</td>
-                                    <td style="padding: 1rem 0;"><span
+                                    <td data-label="Order ID" style="padding: 1rem 0;">#ORD-7829</td>
+                                    <td data-label="Date" style="padding: 1rem 0;">May 15, 2026</td>
+                                    <td data-label="Status" style="padding: 1rem 0;"><span
                                             style="background-color: #d1fae5; color: #065f46; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.85rem;">Delivered</span>
                                     </td>
-                                    <td style="padding: 1rem 0;">$120.00</td>
+                                    <td data-label="Total" style="padding: 1rem 0;">$120.00</td>
                                 </tr>
                                 <tr style="border-bottom: 1px solid var(--border);">
-                                    <td style="padding: 1rem 0;">#ORD-7810</td>
-                                    <td style="padding: 1rem 0;">May 02, 2026</td>
-                                    <td style="padding: 1rem 0;"><span
+                                    <td data-label="Order ID" style="padding: 1rem 0;">#ORD-7810</td>
+                                    <td data-label="Date" style="padding: 1rem 0;">May 02, 2026</td>
+                                    <td data-label="Status" style="padding: 1rem 0;"><span
                                             style="background-color: #fee2e2; color: #991b1b; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.85rem;">Cancelled</span>
                                     </td>
-                                    <td style="padding: 1rem 0;">$45.50</td>
+                                    <td data-label="Total" style="padding: 1rem 0;">$45.50</td>
                                 </tr>
                                 <tr>
-                                    <td style="padding: 1rem 0;">#ORD-7755</td>
-                                    <td style="padding: 1rem 0;">Apr 28, 2026</td>
-                                    <td style="padding: 1rem 0;"><span
+                                    <td data-label="Order ID" style="padding: 1rem 0;">#ORD-7755</td>
+                                    <td data-label="Date" style="padding: 1rem 0;">Apr 28, 2026</td>
+                                    <td data-label="Status" style="padding: 1rem 0;"><span
                                             style="background-color: #d1fae5; color: #065f46; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.85rem;">Delivered</span>
                                     </td>
-                                    <td style="padding: 1rem 0;">$210.00</td>
+                                    <td data-label="Total" style="padding: 1rem 0;">$210.00</td>
                                 </tr>
                             </tbody>
                         </table>
